@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Расписание MAX</string>
+    <string name="listener_service_name">Перехват расписания из MAX</string>
+    <string name="widget_name">Расписание уроков (MAX)</string>
+    <color name="ic_launcher_bg">#1B1626</color>
+</resources>
