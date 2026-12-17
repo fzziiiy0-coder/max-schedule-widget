@@ -27,12 +27,13 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
             val manager = AppWidgetManager.getInstance(context)
             val component = ComponentName(context, ScheduleWidgetProvider::class.java)
             val ids = manager.getAppWidgetIds(component)
-            if (ids.isEmpty()) return
-
-            manager.notifyAppWidgetViewDataChanged(ids, R.id.lv_lessons)
-            for (id in ids) {
-                updateWidget(context, manager, id)
+            if (ids.isNotEmpty()) {
+                manager.notifyAppWidgetViewDataChanged(ids, R.id.lv_lessons)
+                for (id in ids) {
+                    updateWidget(context, manager, id)
+                }
             }
+            CompactScheduleWidgetProvider.updateAll(context)
         }
 
         private fun updateWidget(
@@ -62,6 +63,7 @@ class ScheduleWidgetProvider : AppWidgetProvider() {
 
                 val serviceIntent = Intent(context, ScheduleWidgetService::class.java).apply {
                     putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
+                    putExtra(ScheduleWidgetService.EXTRA_COMPACT, false)
                     data = Uri.parse(toUri(Intent.URI_INTENT_SCHEME))
                 }
                 @Suppress("DEPRECATION")

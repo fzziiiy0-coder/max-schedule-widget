@@ -2,6 +2,7 @@ package com.maxschedule.widget
 
 import android.content.ComponentName
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import android.provider.Settings
 import android.widget.Button
@@ -13,17 +14,25 @@ import androidx.appcompat.app.AppCompatActivity
 class MainActivity : AppCompatActivity() {
 
     private lateinit var tvStatus: TextView
+    private lateinit var tvPreviewHint: TextView
     private lateinit var tvPreview: TextView
+    private lateinit var btnSize4x3: Button
+    private lateinit var btnSize2x2: Button
     private lateinit var etPackage: EditText
     private lateinit var etSenderFilter: EditText
     private lateinit var etManualInput: EditText
+
+    private var previewCompact = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
         tvStatus = findViewById(R.id.tv_status)
+        tvPreviewHint = findViewById(R.id.tv_preview_hint)
         tvPreview = findViewById(R.id.tv_preview)
+        btnSize4x3 = findViewById(R.id.btn_size_4x3)
+        btnSize2x2 = findViewById(R.id.btn_size_2x2)
         etPackage = findViewById(R.id.et_package)
         etSenderFilter = findViewById(R.id.et_sender_filter)
         etManualInput = findViewById(R.id.et_manual_input)
@@ -33,6 +42,16 @@ class MainActivity : AppCompatActivity() {
 
         findViewById<Button>(R.id.btn_open_notification_settings).setOnClickListener {
             startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+        }
+
+        btnSize4x3.setOnClickListener {
+            previewCompact = false
+            refreshUi()
+        }
+
+        btnSize2x2.setOnClickListener {
+            previewCompact = true
+            refreshUi()
         }
 
         findViewById<Button>(R.id.btn_save_filters).setOnClickListener {
@@ -93,7 +112,7 @@ class MainActivity : AppCompatActivity() {
         ScheduleStore.saveSchedule(this, text)
         ScheduleWidgetProvider.updateAllWidgets(this)
         refreshUi()
-        Toast.makeText(this, "Виджет обновлён", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, "Виджеты обновлены", Toast.LENGTH_SHORT).show()
     }
 
     private fun refreshUi() {
@@ -101,14 +120,40 @@ class MainActivity : AppCompatActivity() {
         val accessLine = if (enabled) {
             "Доступ к уведомлениям: ВКЛЮЧЁН"
         } else {
-            "Доступ к уведомлениям: ВЫКЛЮЧЕН (виджет сам не поймает пуши)"
+            "Доступ к уведомлениям: ВЫКЛЮЧЕН"
         }
         val debugLine = ScheduleStore.getLastDebug(this)
         tvStatus.text = "$accessLine\nПоследнее событие: $debugLine"
 
+        if (previewCompact) {
+            btnSize4x3.setBackgroundResource(R.drawable.glass_button_secondary)
+            btnSize4x3.setTextColor(Color.parseColor("#CBD5E1"))
+            btnSize2x2.setBackgroundResource(R.drawable.glass_button_primary)
+            btnSize2x2.setTextColor(Color.parseColor("#F8FAFC"))
+            tvPreviewHint.text = "Предпросмотр 2×2 (компактный, ищи «Расписание MAX (2×2)»):"
+        } else {
+            btnSize4x3.setBackgroundResource(R.drawable.glass_button_primary)
+            btnSize4x3.setTextColor(Color.parseColor("#F8FAFC"))
+            btnSize2x2.setBackgroundResource(R.drawable.glass_button_secondary)
+            btnSize2x2.setTextColor(Color.parseColor("#CBD5E1"))
+            tvPreviewHint.text = "Предпросмотр 4×3 (полный, ищи «Расписание MAX (4×3)»):"
+        }
+
         val parsed = ScheduleStore.getParsedSchedule(this)
         tvPreview.text = if (parsed == null) {
             "Пока пусто. Нажми «Тест с примером» или перешли сообщение из MAX."
+        } else if (previewCompact) {
+            val shortHeader = parsed.header
+                .replace("Расписание ", "", ignoreCase = true)
+                .trim()
+                .ifEmpty { parsed.header }
+            buildString {
+                appendLine(shortHeader)
+                for (lesson in parsed.lessons) {
+                    val dot = if (lesson.isOnline) " ●" else ""
+                    appendLine("${lesson.number}. ${lesson.subject}$dot")
+                }
+            }.trim()
         } else {
             buildString {
                 appendLine(parsed.header)
