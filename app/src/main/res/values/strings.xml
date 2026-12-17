@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Расписание MAX</string>
     <string name="listener_service_name">Перехват расписания из MAX</string>
-    <string name="widget_name">Расписание уроков (MAX)</string>
-    <color name="ic_launcher_bg">#1B1626</color>
+    <string name="widget_name">Расписание MAX (4×3)</string>
+    <string name="widget_compact_name">Расписание MAX (2×2)</string>
+    <color name="ic_launcher_bg">#0C1322</color>
 </resources>
