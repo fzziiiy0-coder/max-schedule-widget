@@ -11,7 +11,7 @@
         android:layout_width="22dp"
         android:layout_height="wrap_content"
         android:text="1."
-        android:textColor="#A78BFA"
+        android:textColor="#7DD3FC"
         android:textSize="13sp"
         android:textStyle="bold" />
 
@@ -23,7 +23,7 @@
         android:ellipsize="end"
         android:maxLines="2"
         android:text="Биология"
-        android:textColor="#F3F0FA"
+        android:textColor="#F8FAFC"
         android:textSize="13sp" />
 
     <TextView
@@ -31,8 +31,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="6dp"
-        android:background="@drawable/badge_online_bg"
-        android:paddingHorizontal="6dp"
+        android:background="@drawable/badge_online_glass"
+        android:paddingHorizontal="7dp"
         android:paddingVertical="2dp"
         android:text="ОНЛАЙН"
         android:textColor="#6EE7B7"

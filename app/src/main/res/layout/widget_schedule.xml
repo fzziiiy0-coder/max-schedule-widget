@@ -3,9 +3,9 @@
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/widget_bg"
+    android:background="@drawable/widget_glass_bg"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="14dp">
 
     <TextView
         android:id="@+id/tv_widget_header"
@@ -14,7 +14,7 @@
         android:ellipsize="end"
         android:maxLines="2"
         android:text="Расписание"
-        android:textColor="#FFFFFF"
+        android:textColor="#F8FAFC"
         android:textSize="15sp"
         android:textStyle="bold" />
 
@@ -25,7 +25,7 @@
         android:layout_marginTop="2dp"
         android:layout_marginBottom="8dp"
         android:text="Обновлено: —"
-        android:textColor="#9F92B8"
+        android:textColor="#94A3B8"
         android:textSize="11sp" />
 
     <ListView
@@ -44,7 +44,7 @@
         android:layout_weight="1"
         android:gravity="center"
         android:text="Нажми, чтобы настроить или вставить расписание"
-        android:textColor="#B7AACF"
+        android:textColor="#CBD5E1"
         android:textSize="13sp"
         android:visibility="gone" />
 
